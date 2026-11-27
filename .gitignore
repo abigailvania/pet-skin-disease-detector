@@ -29,7 +29,6 @@ results/segmentation/
 .idea/
 
 # Other non-training
-backend/
 dataset/
 models/
 results/

@@ -13,7 +13,6 @@ import matplotlib.pyplot as plt
 
 from ultralytics import YOLO
 
-
 # ===================================
 # CONFIGURATION
 # ===================================
