@@ -6,7 +6,7 @@ from backend.config import (CLASSIFICATION_MODEL_PATH, DETECTION_MODEL_PATH, SEG
 
 class ModelService:
     def __init__(self):
-        os.environ.setdefault("YOLO_CONFIG_DIR", str(DETECTION_MODEL_PATH.parent))
+        os.environ.setdefault("YOLO_CONFIG_DIR", str(DETECTION_MODEL_PATH.parent.parent))
         os.environ.setdefault("YOLO_AUTOINSTALL", "false")
         import tensorflow as tf
         from ultralytics import YOLO

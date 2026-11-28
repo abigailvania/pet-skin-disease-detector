@@ -1,11 +1,12 @@
 from fastapi import APIRouter, File, UploadFile, HTTPException, Request
 from PIL import Image
+from backend.schemas.prediction import PredictionResponse
 from backend.utils.image_utils import load_image
 
 router = APIRouter()
 MAX_UPLOAD_BYTES = 8 * 1024 * 1024
 
-@router.post("/predict")
+@router.post("/predict", response_model=PredictionResponse)
 def predict(request: Request, file: UploadFile = File(...)):
     if file.content_type not in {"image/jpeg", "image/png"}:
         raise HTTPException(415, "Upload a JPEG or PNG image.")

@@ -8,9 +8,9 @@ saat startup dan menjalankan inference di CPU.
 | Artefak | Kegunaan |
 | --- | --- |
 | `models/classification/best_model.keras` | Klasifikasi foto |
-| `models/detection/best.pt` | Deteksi lokasi lesi |
+| `models/detection/weights/best.pt` | Deteksi lokasi lesi |
 | `models/segmentation/best_unet.keras` | Mask lesi |
-| `dataset/processed/class_names.json` | Urutan kelas sesuai training |
+| `backend/class_names.json` | Urutan kelas sesuai training |
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 0.0.0.0 --port 8000 --workers 1
@@ -52,11 +52,18 @@ async function predictPetPhoto(file, apiBaseUrl) {
   Area putih menunjukkan piksel yang diprediksi sebagai lesi.
 - `GET /health` dapat dipakai untuk mengecek apakah API siap menerima request.
 
+Aplikasi Android memakai `http://10.0.2.2:8000/` pada emulator. Untuk HP,
+jalankan perintah berikut dari repo Android dengan IP Wi-Fi komputer yang
+menjalankan FastAPI, lalu pilih foto dan tekan **Analyze image**.
+
+```powershell
+.\gradlew.bat "-PpredictionBaseUrl=http://192.168.1.10:8000/" :app:installDebug
+```
+
 Gunakan `http://localhost:8000` untuk app di laptop yang sama. Untuk HP di Wi-Fi
 yang sama, gunakan `http://IP-LAN-LAPTOP:8000`. Untuk browser dengan frontend dan
 API di origin berbeda, gunakan proxy pada origin frontend atau izinkan origin
 frontend melalui konfigurasi CORS FastAPI.
 
 Hosting lokal tidak memerlukan biaya layanan. Jika perlu deploy ke server
-internet, sertakan empat artefak di tabel dalam direktori deployment. Folder
-`models/` dan `dataset/` dikecualikan oleh Git.
+internet, sertakan empat artefak di tabel dalam direktori deployment.
